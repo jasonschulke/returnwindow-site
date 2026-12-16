@@ -1,4 +1,7 @@
 ---
+path: /terms/
+original_path: /terms/
+old_paths: []
 title: Terms of Service
 description: "Terms of Service for Return Window: the rules and guidelines for using our service."
 last_updated: 2026-02-07

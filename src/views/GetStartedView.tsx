@@ -59,7 +59,7 @@ function StepNumber({ number }: { number: number }) {
   )
 }
 
-export default function GetStarted() {
+export function GetStartedView({ links }: { links: { label: string; href: string }[] }) {
   const [copied, setCopied] = useState(false)
 
   const copyEmail = async () => {
@@ -198,7 +198,7 @@ export default function GetStarted() {
 
           {/* Links */}
           <div className="mt-16 flex justify-center gap-6 text-sm">
-            {content.links.map((link, index) => (
+            {links.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}

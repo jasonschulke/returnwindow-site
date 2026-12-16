@@ -1,4 +1,7 @@
 ---
+path: /refund/
+original_path: /refund/
+old_paths: []
 title: Refund Policy
 description: "Refund Policy for Return Window: our commitment to fair refunds and cancellations."
 last_updated: 2026-02-19

@@ -49,7 +49,8 @@ function XIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export function Pricing() {
+// buttonLinks come in from the server so they can follow renamed page addresses.
+export function Pricing({ buttonLinks }: { buttonLinks?: string[] }) {
   const [annual, setAnnual] = useState(true)
 
   return (
@@ -124,7 +125,7 @@ export function Pricing() {
         </div>
 
         <div className="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-10 lg:max-w-none lg:grid-cols-3">
-          {plans.map((plan) => (
+          {plans.map((plan, planIndex) => (
             <section
               key={plan.name}
               className={clsx(
@@ -205,7 +206,7 @@ export function Pricing() {
               </ul>
 
               <Button
-                href={plan.buttonLink}
+                href={buttonLinks?.[planIndex] ?? plan.buttonLink}
                 color="emerald"
                 className="mt-6"
               >

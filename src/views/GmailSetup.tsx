@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { Container } from '@/components/Container'
-import type { SetupContent } from './page'
+import type { SetupContent } from './ChromeSetupView'
 
 /** A line of CMS text already turned into HTML on the server. */
 function Html({ html, className }: { html: string; className?: string }) {
@@ -98,7 +98,7 @@ export function GmailSetup({ content: c }: { content: SetupContent }) {
           {/* Header */}
           <div className="mb-8 text-center">
             <Link
-              href="/extensions/chrome"
+              href={c.backHref}
               className="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700"
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

@@ -72,7 +72,16 @@ function NavLink({
   )
 }
 
-export function Header() {
+type NavLinkItem = { label: string; href: string }
+
+// Links come in from the server so they can follow renamed page addresses.
+export function Header({
+  links = navigation.headerLinks,
+  waitlistLink = navigation.waitlistLink,
+}: {
+  links?: NavLinkItem[]
+  waitlistLink?: string
+}) {
   return (
     <header>
       <nav>
@@ -82,7 +91,7 @@ export function Header() {
               <Logo className="h-10 w-auto" />
             </Link>
             <div className="hidden lg:flex lg:gap-10">
-              {navigation.headerLinks.map((link) => (
+              {links.map((link) => (
                 <NavLink key={link.href} href={link.href}>
                   {link.label}
                 </NavLink>
@@ -129,7 +138,7 @@ export function Header() {
                           className="absolute inset-x-0 top-0 z-0 origin-top rounded-b-2xl bg-gray-50 px-6 pt-32 pb-6 shadow-2xl shadow-gray-900/20"
                         >
                           <div className="space-y-4">
-                            {navigation.headerLinks.map((link) => (
+                            {links.map((link) => (
                               <MobileNavLink key={link.href} href={link.href}>
                                 {link.label}
                               </MobileNavLink>
@@ -139,7 +148,7 @@ export function Header() {
                             <Button href={settings.dashboardUrl} variant="outline" color="gray" className="w-full justify-center">
                               {navigation.dashboardLabel}
                             </Button>
-                            <Button href={navigation.waitlistLink} color="emerald" className="w-full justify-center">
+                            <Button href={waitlistLink} color="emerald" className="w-full justify-center">
                               {navigation.waitlistLabel}
                             </Button>
                           </div>
@@ -154,7 +163,7 @@ export function Header() {
               <Button href={settings.dashboardUrl} variant="outline" color="gray">
                 {navigation.dashboardLabel}
               </Button>
-              <Button href={navigation.waitlistLink} color="emerald">
+              <Button href={waitlistLink} color="emerald">
                 {navigation.waitlistLabel}
               </Button>
             </div>

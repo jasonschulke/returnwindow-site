@@ -157,8 +157,8 @@ collections:
         summary: "{{title}} · edited {{updated | date('MMM D, YYYY')}}"
         preview_path: '/pricing/'
         fields:
-          - { name: heading, label: Heading, widget: string }
-          - { name: intro, label: Intro, widget: text }
+          - { name: heading, label: Home page section heading, widget: string, hint: 'The Pricing page has its own heading, under Pricing page below.' }
+          - { name: intro, label: Home page section intro, widget: text }
           - name: founding
             label: Founding member banner
             widget: object
@@ -202,6 +202,11 @@ collections:
             label: Pricing page
             widget: object
             fields:
+              - &page_path { name: path, label: Page address, widget: string, pattern: ['^/([a-z0-9-]+/)+$', 'Use lowercase letters, numbers and dashes, starting and ending with a slash, like /my-page/'], hint: 'Where this page lives on the site. Links on the site update to the new address, and the original address keeps working.' }
+              - &page_original { name: originalPath, label: Original address, widget: string, readonly: true, hint: 'The address this page launched at. It always sends visitors to the current address.' }
+              - &page_old { name: oldPaths, label: Old addresses, widget: list, required: false, field: { name: address, label: Address, widget: string, pattern: ['^/([a-z0-9-]+/)+$', 'Use lowercase letters, numbers and dashes, starting and ending with a slash, like /my-page/'] }, hint: 'If you rename a page more than once, add the previous address here so it keeps working too.' }
+              - { name: heading, label: Heading, widget: string }
+              - { name: intro, label: Intro, widget: text }
               - { name: seoTitle, label: Browser tab and search title, widget: string }
               - { name: seoDescription, label: Search description, widget: text }
               - { name: orPerYear, label: Yearly price line, widget: string, hint: '{total} shows the yearly price.' }
@@ -272,6 +277,9 @@ collections:
         summary: "{{title}} · edited {{updated | date('MMM D, YYYY')}}"
         preview_path: '/get-started/'
         fields:
+          - *page_path
+          - *page_original
+          - *page_old
           - { name: seoTitle, label: Browser tab and search title, widget: string }
           - { name: seoDescription, label: Search description, widget: text }
           - { name: heading, label: Heading, widget: string }
@@ -317,6 +325,9 @@ collections:
         summary: "{{title}} · edited {{updated | date('MMM D, YYYY')}}"
         preview_path: '/extensions/chrome/'
         fields:
+          - *page_path
+          - *page_original
+          - *page_old
           - { name: seoTitle, label: Browser tab and search title, widget: string }
           - { name: seoDescription, label: Search description, widget: text }
           - { name: seoKeywords, label: Search keywords, widget: list, field: { name: keyword, label: Keyword, widget: string } }
@@ -406,6 +417,9 @@ collections:
         summary: "{{title}} · edited {{updated | date('MMM D, YYYY')}}"
         preview_path: '/extensions/chrome/setup/'
         fields:
+          - *page_path
+          - *page_original
+          - *page_old
           - { name: seoTitle, label: Browser tab and search title, widget: string }
           - { name: seoDescription, label: Search description, widget: text }
           - { name: backLabel, label: Back link label, widget: string }
@@ -505,6 +519,9 @@ collections:
       fields: [title, published, updated, last_updated]
       default: { field: title, direction: ascending }
     fields:
+      - { name: path, label: Page address, widget: string, pattern: ['^/([a-z0-9-]+/)+$', 'Use lowercase letters, numbers and dashes, starting and ending with a slash, like /my-page/'], hint: 'Where this page lives on the site. Links on the site update to the new address, and the original address keeps working.' }
+      - { name: original_path, label: Original address, widget: string, readonly: true, hint: 'The address this page launched at. It always sends visitors to the current address.' }
+      - { name: old_paths, label: Old addresses, widget: list, required: false, field: { name: address, label: Address, widget: string, pattern: ['^/([a-z0-9-]+/)+$', 'Use lowercase letters, numbers and dashes, starting and ending with a slash, like /my-page/'] }, hint: 'If you rename a page more than once, add the previous address here so it keeps working too.' }
       - { name: title, label: Title, widget: string }
       - { name: description, label: Description (search results), widget: string }
       - name: last_updated

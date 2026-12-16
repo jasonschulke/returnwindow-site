@@ -152,7 +152,7 @@ function DashboardPreview() {
   )
 }
 
-export function Hero() {
+export function Hero({ extensionHref = '/extensions/chrome/' }: { extensionHref?: string }) {
   const [email, setEmail] = useState('')
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -234,7 +234,7 @@ export function Hero() {
                 {hero.note}
               </p>
               <a
-                href="/extensions/chrome/"
+                href={extensionHref}
                 className="inline-flex items-center gap-2 rounded-lg bg-gray-100 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200"
               >
                 <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

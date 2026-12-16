@@ -1,12 +1,7 @@
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
-import { fill, pageMetadata, pricing, settings } from '@/lib/content'
-
-export const metadata = pageMetadata({
-  title: pricing.page.seoTitle,
-  description: pricing.page.seoDescription,
-  path: '/pricing/',
-})
+import { fill, pricing, settings } from '@/lib/content'
+import { resolveHref } from '@/lib/routes'
 
 // Same plans as the home page pricing section (src/content/pricing.json).
 const plans = pricing.plans
@@ -31,7 +26,7 @@ function CheckIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
-export default function Pricing() {
+export function PricingView() {
   return (
     <section
       id="pricing"
@@ -44,9 +39,9 @@ export default function Pricing() {
             id="pricing-title"
             className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl"
           >
-            {pricing.heading}
+            {pricing.page.heading}
           </h1>
-          <p className="mt-4 text-lg text-gray-600">{pricing.intro}</p>
+          <p className="mt-4 text-lg text-gray-600">{pricing.page.intro}</p>
         </div>
 
         <div className="mx-auto mt-16 grid max-w-lg grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3">
@@ -145,7 +140,7 @@ export default function Pricing() {
               </ul>
 
               <Button
-                href={plan.buttonLink}
+                href={resolveHref(plan.buttonLink)}
                 color={plan.featured ? 'white' : 'emerald'}
                 className="mt-8"
               >
