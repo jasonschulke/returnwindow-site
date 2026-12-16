@@ -121,3 +121,14 @@
   will-change: transform;
   transform: translateZ(0);
 }
+
+/* Respect the "reduce motion" system setting: stop the spinning circles and
+   the scrolling retailer strip. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

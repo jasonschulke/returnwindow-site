@@ -3,6 +3,9 @@
 import { useId, useState } from 'react'
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
+import { home, settings } from '@/lib/content'
+
+const { hero } = home
 
 function BackgroundIllustration(props: React.ComponentPropsWithoutRef<'div'>) {
   let id = useId()
@@ -163,7 +166,7 @@ export function Hero() {
     setError('')
 
     try {
-      const response = await fetch('https://dashboard.returnwindow.app/api/waitlist', {
+      const response = await fetch(settings.waitlistApiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, source: 'landing_page' }),
@@ -188,57 +191,58 @@ export function Hero() {
         <div className="lg:grid lg:grid-cols-12 lg:gap-x-8 lg:gap-y-20">
           <div className="relative z-10 mx-auto max-w-2xl lg:col-span-7 lg:max-w-none lg:pt-6 xl:col-span-6">
             <h1 className="text-4xl font-medium tracking-tight text-gray-900 sm:text-5xl">
-              Never miss a return deadline again.
+              {hero.headline}
             </h1>
             <p className="mt-6 text-lg text-gray-600">
-              Forward your order confirmations. We'll track every purchase and remind you before return windows close.
-              Stop losing money on items you meant to return.
+              {hero.intro}
             </p>
 
             {!submitted ? (
-              <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4 sm:flex-row sm:gap-4">
+              <form id="waitlist" onSubmit={handleSubmit} className="mt-8 scroll-mt-8 flex flex-col gap-4 sm:flex-row sm:gap-4">
                 <div className="relative flex-1">
                   <MailIcon className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
+                    placeholder={hero.emailPlaceholder}
+                    aria-label="Email address"
+                    autoComplete="email"
                     required
                     disabled={loading}
                     className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-10 pr-4 text-gray-900 placeholder:text-gray-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 disabled:opacity-50"
                   />
                 </div>
                 <Button type="submit" color="emerald" className="flex-none" disabled={loading}>
-                  {loading ? 'Joining...' : 'Join Waitlist'}
+                  {loading ? 'Joining...' : hero.buttonLabel}
                 </Button>
               </form>
             ) : (
-              <div className="mt-8 rounded-lg bg-emerald-50 p-4 text-emerald-800">
-                <p className="font-medium">You're on the list!</p>
+              <div className="mt-8 rounded-lg bg-emerald-50 p-4 text-emerald-800" role="status">
+                <p className="font-medium">{hero.successTitle}</p>
                 <p className="mt-1 text-sm text-emerald-700">
-                  We'll notify you when Return Window is ready for you.
+                  {hero.successText}
                 </p>
               </div>
             )}
             {error && (
-              <p className="mt-2 text-sm text-red-600">{error}</p>
+              <p className="mt-2 text-sm text-red-600" role="alert">{error}</p>
             )}
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <p className="text-sm text-gray-500">
-                No ads, ever. Your data stays private.
+                {hero.note}
               </p>
               <a
-                href="#"
+                href="/extensions/chrome/"
                 className="inline-flex items-center gap-2 rounded-lg bg-gray-100 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200"
               >
-                <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                <svg className="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-3.953 6.848c.062.003.124.005.187.005 6.627 0 12-5.373 12-12 0-1.005-.124-1.983-.357-2.918z" />
                 </svg>
-                <span className="leading-none">Chrome Extension</span>
+                <span className="leading-none">{hero.extensionLabel}</span>
                 <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium leading-none text-amber-700">
-                  Coming Soon
+                  {hero.extensionBadge}
                 </span>
               </a>
             </div>
@@ -257,7 +261,7 @@ export function Hero() {
       {/* Retailers section - full width and centered */}
       <div className="mt-16 lg:mt-20">
         <p className="text-center text-sm font-semibold text-gray-900">
-          Works with thousands of retailers
+          {home.retailers.heading}
         </p>
         <div className="relative mt-6 overflow-hidden">
           {/* Gradient masks for smooth fade effect */}
@@ -265,26 +269,7 @@ export function Hero() {
           <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-24 bg-gradient-to-l from-gray-50 to-transparent" />
 
           <div className="flex animate-marquee-horizontal">
-            {[
-              { name: 'Amazon', domain: 'amazon.com' },
-              { name: 'Walmart', domain: 'walmart.com' },
-              { name: 'Apple', domain: 'apple.com' },
-              { name: 'Target', domain: 'target.com' },
-              { name: 'Best Buy', domain: 'bestbuy.com' },
-              { name: 'Costco', domain: 'costco.com' },
-              { name: 'Nordstrom', domain: 'nordstrom.com' },
-              { name: 'Nike', domain: 'nike.com' },
-              { name: 'Wayfair', domain: 'wayfair.com' },
-              { name: 'Sephora', domain: 'sephora.com' },
-              { name: 'IKEA', domain: 'ikea.com' },
-              { name: 'REI', domain: 'rei.com' },
-              { name: 'H&M', domain: 'hm.com' },
-              { name: 'Zara', domain: 'zara.com' },
-              { name: 'Lululemon', domain: 'lululemon.com' },
-              { name: 'Patagonia', domain: 'patagonia.com' },
-              { name: 'Home Depot', domain: 'homedepot.com' },
-              { name: 'Chewy', domain: 'chewy.com' },
-            ].map((retailer) => (
+            {home.retailers.list.map((retailer) => (
               <span key={retailer.name} className="mx-6 flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-gray-600">
                 <img
                   src={`https://www.google.com/s2/favicons?domain=${retailer.domain}&sz=32`}
@@ -298,27 +283,8 @@ export function Hero() {
               </span>
             ))}
             {/* Duplicate set for seamless loop */}
-            {[
-              { name: 'Amazon', domain: 'amazon.com' },
-              { name: 'Walmart', domain: 'walmart.com' },
-              { name: 'Apple', domain: 'apple.com' },
-              { name: 'Target', domain: 'target.com' },
-              { name: 'Best Buy', domain: 'bestbuy.com' },
-              { name: 'Costco', domain: 'costco.com' },
-              { name: 'Nordstrom', domain: 'nordstrom.com' },
-              { name: 'Nike', domain: 'nike.com' },
-              { name: 'Wayfair', domain: 'wayfair.com' },
-              { name: 'Sephora', domain: 'sephora.com' },
-              { name: 'IKEA', domain: 'ikea.com' },
-              { name: 'REI', domain: 'rei.com' },
-              { name: 'H&M', domain: 'hm.com' },
-              { name: 'Zara', domain: 'zara.com' },
-              { name: 'Lululemon', domain: 'lululemon.com' },
-              { name: 'Patagonia', domain: 'patagonia.com' },
-              { name: 'Home Depot', domain: 'homedepot.com' },
-              { name: 'Chewy', domain: 'chewy.com' },
-            ].map((retailer) => (
-              <span key={`${retailer.name}-dup`} className="mx-6 flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-gray-600">
+            {home.retailers.list.map((retailer) => (
+              <span key={`${retailer.name}-dup`} aria-hidden="true" className="mx-6 flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-gray-600">
                 <img
                   src={`https://www.google.com/s2/favicons?domain=${retailer.domain}&sz=32`}
                   alt=""

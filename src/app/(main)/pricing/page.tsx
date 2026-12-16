@@ -1,68 +1,16 @@
-import { type Metadata } from 'next'
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
+import { pageMetadata, pricing, settings } from '@/lib/content'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Pricing - Affordable Return Deadline Tracking',
   description:
     'Simple, transparent pricing for Return Window. Free for 10 purchases, then just $1/month for founding members. No hidden fees, no ads.',
-  openGraph: {
-    title: 'Return Window Pricing - Start Free',
-    description:
-      'Track return deadlines free for your first 10 purchases. Founding member pricing: $1/month.',
-  },
-}
+  path: '/pricing/',
+})
 
-const plans = [
-  {
-    name: 'Free',
-    description: 'Perfect for trying out Return Window.',
-    price: { monthly: '$0', annually: '$0' },
-    limit: '10 purchases',
-    limitNote: 'total',
-    features: [
-      'Track up to 10 purchases',
-      'Email reminders before deadlines',
-      'Personal dashboard',
-      '100+ supported retailers',
-    ],
-    cta: 'Get Started',
-    featured: false,
-  },
-  {
-    name: 'Core',
-    description: 'For regular online shoppers.',
-    price: { monthly: '$1', annually: '$10' },
-    limit: '50 purchases',
-    limitNote: 'per month',
-    features: [
-      'Track up to 50 purchases/month',
-      'Email reminders before deadlines',
-      'Personal dashboard',
-      '100+ supported retailers',
-      'Priority support',
-    ],
-    cta: 'Start Core',
-    featured: true,
-  },
-  {
-    name: 'Premium',
-    description: 'For power shoppers and families.',
-    price: { monthly: '$10', annually: '$100' },
-    limit: '500 purchases',
-    limitNote: 'per month',
-    features: [
-      'Track up to 500 purchases/month',
-      'Email reminders before deadlines',
-      'Personal dashboard',
-      '100+ supported retailers',
-      'Priority support',
-      'Early access to new features',
-    ],
-    cta: 'Start Premium',
-    featured: false,
-  },
-]
+// Same plans as the home page pricing section (src/content/pricing.json).
+const plans = pricing.plans
 
 function CheckIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -97,12 +45,9 @@ export default function Pricing() {
             id="pricing-title"
             className="text-3xl font-medium tracking-tight text-gray-900 sm:text-4xl"
           >
-            Simple, honest pricing
+            {pricing.heading}
           </h1>
-          <p className="mt-4 text-lg text-gray-600">
-            No hidden fees. No ads. Just straightforward pricing that scales
-            with your shopping habits.
-          </p>
+          <p className="mt-4 text-lg text-gray-600">{pricing.intro}</p>
         </div>
 
         <div className="mx-auto mt-16 grid max-w-lg grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-3">
@@ -137,9 +82,9 @@ export default function Pricing() {
                       plan.featured ? 'text-white' : 'text-gray-900'
                     }`}
                   >
-                    {plan.price.monthly}
+                    {plan.monthly}
                   </span>
-                  {plan.price.monthly !== '$0' && (
+                  {plan.monthly !== '$0' && (
                     <span
                       className={`ml-1 text-sm ${
                         plan.featured ? 'text-gray-400' : 'text-gray-500'
@@ -149,13 +94,13 @@ export default function Pricing() {
                     </span>
                   )}
                 </p>
-                {plan.price.annually !== '$0' && (
+                {plan.annualTotal !== '$0' && (
                   <p
                     className={`mt-1 text-sm ${
                       plan.featured ? 'text-gray-400' : 'text-gray-500'
                     }`}
                   >
-                    or {plan.price.annually}/year (save 2 months)
+                    or {plan.annualTotal}/year (save 2 months)
                   </p>
                 )}
               </div>
@@ -201,11 +146,11 @@ export default function Pricing() {
               </ul>
 
               <Button
-                href="/get-started"
+                href={plan.buttonLink}
                 color={plan.featured ? 'white' : 'emerald'}
                 className="mt-8"
               >
-                {plan.cta}
+                {plan.buttonLabel}
               </Button>
             </div>
           ))}
@@ -218,10 +163,10 @@ export default function Pricing() {
           <p className="mt-2 text-gray-600">
             Email us at{' '}
             <a
-              href="mailto:help@returnwindow.app"
+              href={`mailto:${settings.helpEmail}`}
               className="text-emerald-600 underline hover:text-emerald-500"
             >
-              help@returnwindow.app
+              {settings.helpEmail}
             </a>{' '}
             and we'll help you find the right plan.
           </p>

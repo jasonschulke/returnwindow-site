@@ -1,43 +1,5 @@
 import { Container } from '@/components/Container'
-
-const features = [
-  {
-    name: 'No password needed',
-    description:
-      'Your email address is your identity. No password to remember, no app to download. Just forward and go.',
-    icon: NoAccountIcon,
-  },
-  {
-    name: 'Privacy first',
-    description:
-      'We only read your order confirmation emails, nothing else. No access to your inbox, no tracking.',
-    icon: PrivacyIcon,
-  },
-  {
-    name: 'Works on any device',
-    description:
-      'Email works everywhere. Forward from your phone, tablet, or computer. Reminders arrive in your inbox.',
-    icon: DevicesIcon,
-  },
-  {
-    name: 'Smart deadline detection',
-    description:
-      'We know return policies for 100+ retailers. Amazon is 30 days, Target is 90, Costco is 90. We track them all.',
-    icon: CalendarIcon,
-  },
-  {
-    name: 'One dashboard',
-    description:
-      'See all your pending returns in one place. Filter by store, deadline, or status.',
-    icon: DashboardIcon,
-  },
-  {
-    name: 'No ads, ever',
-    description:
-      'We will never show you ads or sell your data. Simple, honest pricing with no hidden fees.',
-    icon: FreeIcon,
-  },
-]
+import { home } from '@/lib/content'
 
 function NoAccountIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -103,39 +65,50 @@ function FreeIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
+const icons = {
+  NoAccountIcon,
+  PrivacyIcon,
+  DevicesIcon,
+  CalendarIcon,
+  DashboardIcon,
+  FreeIcon,
+} as const
+
 export function SecondaryFeatures() {
   return (
     <section
-      id="secondary-features"
+      id="features"
       aria-label="Features for managing your returns"
-      className="py-20 sm:py-32"
+      className="scroll-mt-8 py-20 sm:py-32"
     >
       <Container>
         <div className="mx-auto max-w-2xl sm:text-center">
           <h2 className="text-3xl font-medium tracking-tight text-gray-900">
-            Built for simplicity
+            {home.features.heading}
           </h2>
           <p className="mt-2 text-lg text-gray-600">
-            We designed Return Window to be as frictionless as possible.
-            No apps to install, no passwords to remember, no learning curve.
+            {home.features.intro}
           </p>
         </div>
         <ul
           role="list"
           className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-6 text-sm sm:mt-20 sm:grid-cols-2 md:gap-y-10 lg:max-w-none lg:grid-cols-3"
         >
-          {features.map((feature) => (
+          {home.features.items.map((feature) => {
+            const Icon = icons[feature.icon as keyof typeof icons] ?? icons.CalendarIcon
+            return (
             <li
               key={feature.name}
               className="rounded-2xl border border-gray-200 p-8 transition-all duration-200 hover:border-emerald-500 hover:border-2 hover:shadow-lg hover:shadow-emerald-50"
             >
-              <feature.icon className="h-8 w-8 text-emerald-600" />
+              <Icon className="h-8 w-8 text-emerald-600" />
               <h3 className="mt-6 font-semibold text-gray-900">
                 {feature.name}
               </h3>
               <p className="mt-2 text-gray-700">{feature.description}</p>
             </li>
-          ))}
+            )
+          })}
         </ul>
       </Container>
     </section>
