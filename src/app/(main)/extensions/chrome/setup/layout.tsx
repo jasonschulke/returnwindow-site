@@ -1,9 +1,8 @@
-import { pageMetadata } from '@/lib/content'
+import { chromeSetup, pageMetadata } from '@/lib/content'
 
 export const metadata = pageMetadata({
-  title: 'Set Up Gmail Forwarding',
-  description:
-    'Set up a Gmail filter that forwards your order confirmations to Return Window automatically, so every purchase gets tracked.',
+  title: chromeSetup.seoTitle,
+  description: chromeSetup.seoDescription,
   path: '/extensions/chrome/setup/',
 })
 

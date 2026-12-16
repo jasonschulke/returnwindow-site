@@ -2,6 +2,8 @@
 title: Refund Policy
 description: "Refund Policy for Return Window: our commitment to fair refunds and cancellations."
 last_updated: 2026-02-19
+published: 2026-02-19
+updated: 2026-02-19T20:06:56.000Z
 ---
 
 ## Our Commitment

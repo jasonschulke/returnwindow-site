@@ -66,5 +66,23 @@
         "Early access to new features"
       ]
     }
-  ]
+  ],
+  "labels": {
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "popular": "Popular",
+    "perMonth": "/month",
+    "billedAnnually": "billed annually at {total}",
+    "spotsLeft": "{left} of {total} spots left at {price}"
+  },
+  "page": {
+    "seoTitle": "Pricing - Affordable Return Deadline Tracking",
+    "seoDescription": "Simple, transparent pricing for Return Window. Free for 10 purchases, then just $1/month for founding members. No hidden fees, no ads.",
+    "orPerYear": "or {total}/year (save 2 months)",
+    "questionsHeading": "Questions about pricing?",
+    "questionsText": "Email us at",
+    "questionsTextEnd": "and we'll help you find the right plan."
+  },
+  "published": "2026-02-08",
+  "updated": "2026-02-09T18:57:42.000Z"
 }

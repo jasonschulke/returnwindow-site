@@ -2,19 +2,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
-import { pageMetadata, settings } from '@/lib/content'
+import { chromeExtension as content, pageMetadata, settings } from '@/lib/content'
 
 export const metadata = pageMetadata({
-  title: 'Chrome Extension - Track Returns From Your Browser',
-  description:
-    'Install the Return Window Chrome extension to track purchase return deadlines without leaving your browser. One-click tracking from Gmail and order confirmation pages.',
-  keywords: [
-    'chrome extension return tracker',
-    'return deadline chrome extension',
-    'gmail return reminder',
-    'track returns chrome',
-    'return window browser extension',
-  ],
+  title: content.seoTitle,
+  description: content.seoDescription,
+  keywords: content.seoKeywords,
   path: '/extensions/chrome/',
 })
 
@@ -27,53 +20,7 @@ const installLink = storeUrl
   : { href: '/#waitlist' }
 const isLive = Boolean(storeUrl)
 
-const steps = [
-  {
-    number: '1',
-    title: 'Install the extension',
-    description: 'Add Return Window to Chrome from the Web Store. Takes 2 seconds.',
-  },
-  {
-    number: '2',
-    title: 'Shop as usual',
-    description:
-      "When you complete a purchase, you'll see a prompt to track it. Or find order emails in Gmail with one-click tracking.",
-  },
-  {
-    number: '3',
-    title: 'Never miss a deadline',
-    description:
-      "We'll remind you before return windows close. Check the popup anytime to see what's coming up.",
-  },
-]
 
-const faqs = [
-  {
-    question: 'Is the extension free?',
-    answer:
-      "Yes, the Chrome extension is completely free. It works with Return Window's free tier (10 purchases) or any paid plan.",
-  },
-  {
-    question: 'Does the extension read my emails?',
-    answer:
-      "No. The extension only adds a button to Gmail's interface. It doesn't read or access your email content. You choose which emails to forward.",
-  },
-  {
-    question: 'Which retailers are supported?',
-    answer:
-      'The extension detects order pages from Amazon, Target, Walmart, Best Buy, Costco, Apple, Nike, Nordstrom, Wayfair, and many more.',
-  },
-  {
-    question: 'Do I need a Return Window account?',
-    answer:
-      "You can use the extension without an account - it will prompt you to sign up. For the best experience, create a free account first.",
-  },
-  {
-    question: 'Will there be a Firefox extension?',
-    answer:
-      "We're considering it! If you'd like Firefox support, let us know at help@returnwindow.app.",
-  },
-]
 
 function ChromeIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -465,15 +412,14 @@ export default function ChromeExtensionPage() {
             <div className="mb-6 flex justify-center">
               <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-4 py-1.5 text-sm font-medium text-emerald-700">
                 <ChromeIcon className="h-4 w-4" />
-                Chrome Extension
+                {content.hero.badge}
               </span>
             </div>
             <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
-              Track returns without leaving your browser
+              {content.hero.headline}
             </h1>
             <p className="mt-6 text-lg text-gray-600">
-              One-click tracking from Gmail and order confirmation pages. See
-              upcoming deadlines right from your toolbar.
+              {content.hero.intro}
             </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Button
@@ -482,13 +428,13 @@ export default function ChromeExtensionPage() {
                 className="w-full sm:w-auto"
               >
                 <ChromeIcon className="mr-2 h-5 w-5" />
-                {isLive ? 'Add to Chrome, it\u2019s free' : 'Coming soon: join the waitlist'}
+                {isLive ? content.hero.buttonLive : content.hero.buttonWaitlist}
               </Button>
               <Link
                 href="/#features"
                 className="text-sm font-semibold text-gray-600 hover:text-emerald-600"
               >
-                Learn more about Return Window →
+                {content.hero.learnMoreLabel}
               </Link>
             </div>
           </div>
@@ -554,10 +500,10 @@ export default function ChromeExtensionPage() {
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900">
-              Everything you need, built into Chrome
+              {content.features.heading}
             </h2>
             <p className="mt-4 text-lg text-gray-600">
-              Track purchases the moment you make them. No extra tabs, no copy-pasting.
+              {content.features.intro}
             </p>
           </div>
 
@@ -569,39 +515,23 @@ export default function ChromeExtensionPage() {
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  Gmail Integration
+                  {content.features.gmail.badge}
                 </div>
-                <h3 className="text-3xl font-bold text-gray-900">One-click tracking from your inbox</h3>
+                <h3 className="text-3xl font-bold text-gray-900">{content.features.gmail.heading}</h3>
                 <p className="mt-4 text-lg text-gray-600">
-                  When you open an order confirmation email in Gmail, you&apos;ll see a
-                  &quot;Track Return&quot; button. One click forwards the email to Return Window
-                  and starts tracking your return deadline automatically.
+                  {content.features.gmail.text}
                 </p>
                 <ul className="mt-8 space-y-3 text-gray-600">
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100">
-                      <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Works with Amazon, Target, Walmart, and more
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100">
-                      <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    No copy-pasting or manual data entry
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100">
-                      <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    We never read your emails
-                  </li>
+                  {content.features.gmail.points.map((point) => (
+                    <li key={point} className="flex items-center gap-3">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100">
+                        <svg className="h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
+                      {point}
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div className="flex justify-center lg:justify-end">
@@ -619,39 +549,23 @@ export default function ChromeExtensionPage() {
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                   </svg>
-                  Auto-Detection
+                  {content.features.orderPage.badge}
                 </div>
-                <h3 className="text-3xl font-bold text-gray-900">Track purchases as you make them</h3>
+                <h3 className="text-3xl font-bold text-gray-900">{content.features.orderPage.heading}</h3>
                 <p className="mt-4 text-lg text-gray-600">
-                  When you complete a purchase on a supported retailer, a subtle banner
-                  appears offering to track your return deadline. Includes the store&apos;s
-                  return policy so you know exactly how long you have.
+                  {content.features.orderPage.text}
                 </p>
                 <ul className="mt-8 space-y-3 text-gray-600">
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100">
-                      <svg className="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Detects checkout confirmation pages
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100">
-                      <svg className="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Shows retailer-specific return policies
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100">
-                      <svg className="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Non-intrusive, easy to dismiss
-                  </li>
+                  {content.features.orderPage.points.map((point) => (
+                    <li key={point} className="flex items-center gap-3">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100">
+                        <svg className="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
+                      {point}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -663,39 +577,23 @@ export default function ChromeExtensionPage() {
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                   </svg>
-                  Quick Dashboard
+                  {content.features.popup.badge}
                 </div>
-                <h3 className="text-3xl font-bold text-gray-900">Your deadlines at a glance</h3>
+                <h3 className="text-3xl font-bold text-gray-900">{content.features.popup.heading}</h3>
                 <p className="mt-4 text-lg text-gray-600">
-                  Click the Return Window icon in your toolbar to instantly see your
-                  upcoming deadlines. Urgent items are highlighted so you know what
-                  needs attention right now.
+                  {content.features.popup.text}
                 </p>
                 <ul className="mt-8 space-y-3 text-gray-600">
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-100">
-                      <svg className="h-4 w-4 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    See deadlines without opening a new tab
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-100">
-                      <svg className="h-4 w-4 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Track money saved from returns
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-100">
-                      <svg className="h-4 w-4 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Quick link to full dashboard
-                  </li>
+                  {content.features.popup.points.map((point) => (
+                    <li key={point} className="flex items-center gap-3">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-purple-100">
+                        <svg className="h-4 w-4 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
+                      {point}
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div className="flex justify-center lg:justify-end">
@@ -713,39 +611,23 @@ export default function ChromeExtensionPage() {
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                   </svg>
-                  Smart Reminders
+                  {content.features.reminders.badge}
                 </div>
-                <h3 className="text-3xl font-bold text-gray-900">Never forget a return deadline</h3>
+                <h3 className="text-3xl font-bold text-gray-900">{content.features.reminders.heading}</h3>
                 <p className="mt-4 text-lg text-gray-600">
-                  The extension works with Return Window&apos;s email reminder system.
-                  Get notified at 7 days, 3 days, and 1 day before your return window
-                  closes - even when Chrome isn&apos;t open.
+                  {content.features.reminders.text}
                 </p>
                 <ul className="mt-8 space-y-3 text-gray-600">
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-100">
-                      <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Email reminders at key intervals
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-100">
-                      <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Works even when browser is closed
-                  </li>
-                  <li className="flex items-center gap-3">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-100">
-                      <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </div>
-                    Never miss another return deadline
-                  </li>
+                  {content.features.reminders.points.map((point) => (
+                    <li key={point} className="flex items-center gap-3">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-yellow-100">
+                        <svg className="h-4 w-4 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      </div>
+                      {point}
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -757,12 +639,11 @@ export default function ChromeExtensionPage() {
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
-                  Full Web Dashboard
+                  {content.features.dashboard.badge}
                 </div>
-                <h3 className="text-3xl font-bold text-gray-900">Manage everything from one place</h3>
+                <h3 className="text-3xl font-bold text-gray-900">{content.features.dashboard.heading}</h3>
                 <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-600">
-                  The Chrome extension connects to your full Return Window dashboard. View all purchases,
-                  track money saved, manage settings, and more from any browser or device.
+                  {content.features.dashboard.text}
                 </p>
               </div>
               <div className="flex justify-center">
@@ -775,8 +656,8 @@ export default function ChromeExtensionPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </div>
-                  <div className="font-semibold text-gray-900">Track savings</div>
-                  <div className="mt-1 text-sm text-gray-500">See how much you&apos;ve saved</div>
+                  <div className="font-semibold text-gray-900">{content.features.dashboard.cards[0]?.title}</div>
+                  <div className="mt-1 text-sm text-gray-500">{content.features.dashboard.cards[0]?.text}</div>
                 </div>
                 <div className="rounded-xl bg-gray-50 p-4 text-center">
                   <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100">
@@ -784,8 +665,8 @@ export default function ChromeExtensionPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
                     </svg>
                   </div>
-                  <div className="font-semibold text-gray-900">Works anywhere</div>
-                  <div className="mt-1 text-sm text-gray-500">Access from any device</div>
+                  <div className="font-semibold text-gray-900">{content.features.dashboard.cards[1]?.title}</div>
+                  <div className="mt-1 text-sm text-gray-500">{content.features.dashboard.cards[1]?.text}</div>
                 </div>
                 <div className="rounded-xl bg-gray-50 p-4 text-center">
                   <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100">
@@ -793,8 +674,8 @@ export default function ChromeExtensionPage() {
                       <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                     </svg>
                   </div>
-                  <div className="font-semibold text-gray-900">Return history</div>
-                  <div className="mt-1 text-sm text-gray-500">View past returns</div>
+                  <div className="font-semibold text-gray-900">{content.features.dashboard.cards[2]?.title}</div>
+                  <div className="mt-1 text-sm text-gray-500">{content.features.dashboard.cards[2]?.text}</div>
                 </div>
               </div>
             </div>
@@ -807,18 +688,18 @@ export default function ChromeExtensionPage() {
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900">
-              How it works
+              {content.howItWorks.heading}
             </h2>
             <p className="mt-4 text-lg text-gray-600">
-              Start tracking returns in under a minute.
+              {content.howItWorks.intro}
             </p>
           </div>
 
           <div className="mx-auto mt-16 grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-3">
-            {steps.map((step) => (
-              <div key={step.number} className="text-center">
+            {content.howItWorks.steps.map((step, index) => (
+              <div key={step.title} className="text-center">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-xl font-bold text-white">
-                  {step.number}
+                  {index + 1}
                 </div>
                 <h3 className="mt-6 font-semibold text-gray-900">{step.title}</h3>
                 <p className="mt-2 text-sm text-gray-600">{step.description}</p>
@@ -832,7 +713,7 @@ export default function ChromeExtensionPage() {
               color="emerald"
             >
               <ChromeIcon className="mr-2 h-5 w-5" />
-              {isLive ? 'Install now' : 'Join the waitlist'}
+              {isLive ? content.howItWorks.buttonLive : content.howItWorks.buttonWaitlist}
             </Button>
           </div>
         </Container>
@@ -843,12 +724,12 @@ export default function ChromeExtensionPage() {
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900">
-              Frequently asked questions
+              {content.faq.heading}
             </h2>
           </div>
 
           <dl className="mx-auto mt-12 max-w-3xl space-y-6">
-            {faqs.map((faq) => (
+            {content.faq.items.map((faq) => (
               <div
                 key={faq.question}
                 className="rounded-lg border border-gray-200 bg-white p-6"
@@ -861,12 +742,12 @@ export default function ChromeExtensionPage() {
 
           <div className="mt-12 text-center">
             <p className="text-gray-600">
-              Have another question?{' '}
+              {content.faq.moreText}{' '}
               <a
                 href={`mailto:${settings.helpEmail}`}
                 className="font-medium text-emerald-600 hover:text-emerald-500"
               >
-                Email us
+                {content.faq.emailLinkText}
               </a>
             </p>
           </div>
@@ -878,10 +759,10 @@ export default function ChromeExtensionPage() {
         <Container>
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-2xl font-bold text-white sm:text-3xl">
-              Ready to stop missing return deadlines?
+              {content.cta.heading}
             </h2>
             <p className="mt-4 text-emerald-100">
-              Join thousands of shoppers who track their purchases with Return Window.
+              {content.cta.text}
             </p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Button
@@ -889,13 +770,13 @@ export default function ChromeExtensionPage() {
                 color="white"
               >
                 <ChromeIcon className="mr-2 h-5 w-5" />
-                {isLive ? 'Add to Chrome' : 'Join the waitlist'}
+                {isLive ? content.cta.buttonLive : content.cta.buttonWaitlist}
               </Button>
               <Link
                 href="/"
                 className="text-sm font-semibold text-white hover:text-emerald-100"
               >
-                Learn more about Return Window →
+                {content.cta.learnMoreLabel}
               </Link>
             </div>
           </div>

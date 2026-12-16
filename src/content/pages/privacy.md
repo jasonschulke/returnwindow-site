@@ -2,6 +2,8 @@
 title: Privacy Policy
 description: "Privacy Policy for Return Window: how we collect, use, and protect your data."
 last_updated: 2026-02-07
+published: 2026-02-08
+updated: 2026-02-08T06:15:04.000Z
 ---
 
 ## Overview

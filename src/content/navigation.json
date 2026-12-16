@@ -1,0 +1,65 @@
+{
+  "headerLinks": [
+    {
+      "label": "Features",
+      "href": "/#features"
+    },
+    {
+      "label": "How it Works",
+      "href": "/#how-it-works"
+    },
+    {
+      "label": "Pricing",
+      "href": "/#pricing"
+    },
+    {
+      "label": "FAQs",
+      "href": "/#faqs"
+    },
+    {
+      "label": "Extensions",
+      "href": "/extensions/chrome/"
+    }
+  ],
+  "dashboardLabel": "Dashboard",
+  "waitlistLabel": "Join Waitlist",
+  "waitlistLink": "/#waitlist",
+  "footerLinks": [
+    {
+      "label": "Features",
+      "href": "/#features"
+    },
+    {
+      "label": "How it Works",
+      "href": "/#how-it-works"
+    },
+    {
+      "label": "Pricing",
+      "href": "/#pricing"
+    },
+    {
+      "label": "FAQs",
+      "href": "/#faqs"
+    }
+  ],
+  "footerHeading": "Start tracking your returns",
+  "footerText": "Forward your order confirmations to",
+  "legalLinks": [
+    {
+      "label": "Privacy",
+      "href": "/privacy/"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/"
+    },
+    {
+      "label": "Refunds",
+      "href": "/refund/"
+    }
+  ],
+  "contactLabel": "Contact",
+  "copyrightText": "All rights reserved.",
+  "published": "2026-02-08",
+  "updated": "2026-02-19T19:27:24.000Z"
+}

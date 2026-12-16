@@ -32,5 +32,7 @@
   "waitlistApiUrl": "https://dashboard.returnwindow.app/api/waitlist",
   "chromeStoreUrl": "",
   "posthogKey": "",
-  "affiliateNote": "Some links on this site may be affiliate links. We may earn a commission if you make a purchase through these links, at no additional cost to you."
+  "affiliateNote": "Some links on this site may be affiliate links. We may earn a commission if you make a purchase through these links, at no additional cost to you.",
+  "published": "2026-02-08",
+  "updated": "2026-02-19T19:27:24.000Z"
 }

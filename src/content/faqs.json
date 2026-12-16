@@ -14,7 +14,7 @@
         },
         {
           "question": "How do I track my online purchase return deadlines?",
-          "answer": "Simply forward your order confirmation email to track@returnwindow.app. We'll automatically calculate when your return window closes and send you reminders before the deadline. No app download or password required\u2014it works entirely through email."
+          "answer": "Simply forward your order confirmation email to track@returnwindow.app. We'll automatically calculate when your return window closes and send you reminders before the deadline. No app download or password required—it works entirely through email."
         },
         {
           "question": "Is there an app to remind me about return deadlines?",
@@ -40,7 +40,7 @@
       "faqs": [
         {
           "question": "Is my purchase data secure and private?",
-          "answer": "Yes. We only read the emails you forward to us\u2014we never access your inbox. All purchase details are encrypted with AES-256-GCM before storage. We don't sell or share your data, and you can delete your account anytime."
+          "answer": "Yes. We only read the emails you forward to us—we never access your inbox. All purchase details are encrypted with AES-256-GCM before storage. We don't sell or share your data, and you can delete your account anytime."
         },
         {
           "question": "Do you access my email inbox?",
@@ -88,7 +88,7 @@
         },
         {
           "question": "What is Costco's return policy?",
-          "answer": "Costco has one of the most generous return policies\u2014most items can be returned anytime with no time limit. Exceptions include electronics (90 days), diamonds over 1 carat, cigarettes, and alcohol. Return Window helps you track the items that do have deadlines."
+          "answer": "Costco has one of the most generous return policies—most items can be returned anytime with no time limit. Exceptions include electronics (90 days), diamonds over 1 carat, cigarettes, and alcohol. Return Window helps you track the items that do have deadlines."
         },
         {
           "question": "What is Best Buy's return policy?",
@@ -100,5 +100,7 @@
         }
       ]
     }
-  ]
+  ],
+  "published": "2026-02-08",
+  "updated": "2026-02-09T18:57:42.000Z"
 }

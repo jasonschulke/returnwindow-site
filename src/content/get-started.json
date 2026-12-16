@@ -1,0 +1,87 @@
+{
+  "seoTitle": "Get Started - Track Return Deadlines in 30 Seconds",
+  "seoDescription": "Start tracking your purchase return deadlines instantly. No signup required - just forward your order confirmation emails to track@returnwindow.app and get reminded before return windows close.",
+  "heading": "Get Started in 30 Seconds",
+  "intro": "No signup required. Just forward your purchase emails and we'll handle the rest.",
+  "emailBoxLabel": "Forward purchase emails to",
+  "copiedMessage": "Copied to clipboard!",
+  "steps": [
+    {
+      "title": "Forward a purchase confirmation email",
+      "text": "When you buy something online, forward the order confirmation email to {email}",
+      "boxTitle": "Works with emails from:",
+      "boxText": "Amazon, Target, Walmart, Best Buy, Apple, Nike, Nordstrom, Wayfair, Costco, REI, IKEA, Chewy, and 100+ more retailers",
+      "boxStyle": "gray",
+      "tags": []
+    },
+    {
+      "title": "We'll track your return deadline",
+      "text": "Our system automatically detects the retailer, extracts your order details, and calculates when your return window closes based on the store's policy.",
+      "boxTitle": "Privacy first:",
+      "boxText": "Your purchase details are encrypted. We can see you have an order, but we can't see what you bought.",
+      "boxStyle": "green",
+      "tags": []
+    },
+    {
+      "title": "Get reminded before it's too late",
+      "text": "We'll send you email reminders at 7 days, 3 days, and 1 day before your return window closes. Never miss a deadline again.",
+      "boxTitle": "",
+      "boxText": "",
+      "boxStyle": "gray",
+      "tags": [
+        "7 days before",
+        "3 days before",
+        "1 day before"
+      ]
+    },
+    {
+      "title": "Decide: Return it or Keep it",
+      "text": "Each reminder includes one-click buttons to mark items as \"Returning\" or \"Keeping\". View all your purchases anytime on your personal dashboard.",
+      "boxTitle": "",
+      "boxText": "",
+      "boxStyle": "gray",
+      "tags": []
+    }
+  ],
+  "cta": {
+    "heading": "Ready to try it?",
+    "text": "Forward your next order confirmation to get started. It's free for your first 10 purchases.",
+    "buttonLabel": "Copy Email Address",
+    "copiedLabel": "Copied!"
+  },
+  "faqHeading": "Common Questions",
+  "faqs": [
+    {
+      "question": "Do I need to create an account?",
+      "answer": "No! Your email address is your account. Just start forwarding emails and we'll set everything up automatically."
+    },
+    {
+      "question": "How do I access my dashboard?",
+      "answer": "After you forward your first email, we'll send you a welcome email with a link to your personal dashboard. You can also click the dashboard link in any reminder email."
+    },
+    {
+      "question": "What if I forward the wrong email?",
+      "answer": "No problem! We only process order confirmation emails. Other emails are automatically ignored."
+    },
+    {
+      "question": "Is my data secure?",
+      "answer": "Yes. All purchase details are encrypted with AES-256-GCM before storage. We literally cannot see what you bought—only you can decrypt your data."
+    }
+  ],
+  "links": [
+    {
+      "label": "View Pricing",
+      "href": "/pricing"
+    },
+    {
+      "label": "Privacy Policy",
+      "href": "/privacy"
+    },
+    {
+      "label": "Terms of Service",
+      "href": "/terms"
+    }
+  ],
+  "published": "2026-02-08",
+  "updated": "2026-02-08T06:53:21.000Z"
+}

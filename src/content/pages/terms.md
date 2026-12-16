@@ -2,6 +2,8 @@
 title: Terms of Service
 description: "Terms of Service for Return Window: the rules and guidelines for using our service."
 last_updated: 2026-02-07
+published: 2026-02-08
+updated: 2026-02-08T06:15:04.000Z
 ---
 
 ## Agreement to Terms

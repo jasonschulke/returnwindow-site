@@ -1,11 +1,10 @@
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
-import { pageMetadata, pricing, settings } from '@/lib/content'
+import { fill, pageMetadata, pricing, settings } from '@/lib/content'
 
 export const metadata = pageMetadata({
-  title: 'Pricing - Affordable Return Deadline Tracking',
-  description:
-    'Simple, transparent pricing for Return Window. Free for 10 purchases, then just $1/month for founding members. No hidden fees, no ads.',
+  title: pricing.page.seoTitle,
+  description: pricing.page.seoDescription,
   path: '/pricing/',
 })
 
@@ -90,7 +89,7 @@ export default function Pricing() {
                         plan.featured ? 'text-gray-400' : 'text-gray-500'
                       }`}
                     >
-                      /month
+                      {pricing.labels.perMonth}
                     </span>
                   )}
                 </p>
@@ -100,7 +99,7 @@ export default function Pricing() {
                       plan.featured ? 'text-gray-400' : 'text-gray-500'
                     }`}
                   >
-                    or {plan.annualTotal}/year (save 2 months)
+                    {fill(pricing.page.orPerYear, { total: plan.annualTotal })}
                   </p>
                 )}
               </div>
@@ -158,17 +157,17 @@ export default function Pricing() {
 
         <div className="mx-auto mt-16 max-w-2xl text-center">
           <h3 className="text-lg font-semibold text-gray-900">
-            Questions about pricing?
+            {pricing.page.questionsHeading}
           </h3>
           <p className="mt-2 text-gray-600">
-            Email us at{' '}
+            {pricing.page.questionsText}{' '}
             <a
               href={`mailto:${settings.helpEmail}`}
               className="text-emerald-600 underline hover:text-emerald-500"
             >
               {settings.helpEmail}
             </a>{' '}
-            and we'll help you find the right plan.
+            {pricing.page.questionsTextEnd}
           </p>
         </div>
       </Container>

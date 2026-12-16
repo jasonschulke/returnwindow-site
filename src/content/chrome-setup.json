@@ -1,0 +1,144 @@
+{
+  "seoTitle": "Set Up Gmail Forwarding",
+  "seoDescription": "Set up a Gmail filter that forwards your order confirmations to Return Window automatically, so every purchase gets tracked.",
+  "backLabel": "Back to Chrome Extension",
+  "heading": "Set Up Gmail Auto-Forwarding",
+  "intro": "Automatically forward order confirmation emails to Return Window. Takes about 5 minutes.",
+  "backButton": "Back",
+  "copyButton": "Copy",
+  "copiedButton": "Copied!",
+  "step1": {
+    "heading": "Add Return Window as a forwarding address",
+    "intro": "First, we need to verify that you can forward emails to Return Window:",
+    "itemsBefore": [
+      "Open [Gmail Settings → Forwarding](https://mail.google.com/mail/u/0/#settings/fwdandpop)",
+      "Click **\"Add a forwarding address\"**"
+    ],
+    "emailItem": "Enter the Return Window email address:",
+    "itemsAfter": [
+      "Click **\"Next\"** and then **\"Proceed\"**",
+      "**Open the Return Window extension** - you'll see a \"Confirm Forwarding\" button",
+      "Click the button to confirm Gmail forwarding, then continue to Step 2"
+    ],
+    "note": "**How it works:** Gmail sends a verification email to Return Window. The confirmation link will appear in the Chrome extension popup so you can complete the setup.",
+    "nextButton": "Continue to Step 2"
+  },
+  "step2": {
+    "heading": "Create a filter for order emails",
+    "intro": "Click this button to open Gmail with the filter pre-filled:",
+    "gmailButton": "Open Gmail & Create Filter",
+    "buttonNote": "This will open Gmail with 50+ retailer addresses and order keywords pre-filled.",
+    "note": "**How this works:** The filter catches emails from known retailers that contain order-related keywords like \"order confirmation\" or \"your order\". This ensures only order confirmations are forwarded, not marketing emails.",
+    "manualLabel": "Or copy the filter values manually",
+    "fromLabel": "From",
+    "wordsLabel": "Has the words",
+    "nextButton": "Continue to Step 3"
+  },
+  "step3": {
+    "heading": "Set filter action to forward",
+    "intro": "On the filter action screen:",
+    "items": [
+      "Check **\"Forward it to:\"** and select {email}",
+      "**(Optional)** Check **\"Also apply filter to matching conversations\"** to forward existing order emails",
+      "Click **\"Create filter\"**"
+    ],
+    "note": "**Tip:** Keep your order emails in Gmail too! The filter forwards a copy, so you'll still have the originals.",
+    "nextButton": "Continue to Step 4"
+  },
+  "step4": {
+    "heading": "Test & finish setup",
+    "intro": "To verify everything is working:",
+    "items": [
+      "Find an existing order confirmation email in Gmail",
+      "Forward it manually to {email}",
+      "Check your inbox for a welcome email from Return Window with your dashboard link",
+      "Click the link to see your tracked purchase!"
+    ],
+    "note": "**That's it!** Future order confirmation emails will be automatically forwarded. Your dashboard link in the welcome email will also sync with this Chrome extension.",
+    "dashboardButton": "Open Dashboard"
+  },
+  "moreRetailers": {
+    "heading": "Want to track more retailers?",
+    "intro": "The filter above covers 50+ major retailers. To add more:",
+    "items": [
+      "Go to Gmail Settings → Filters and blocked addresses",
+      "Find your Return Window filter and click \"edit\"",
+      "Add more email addresses to the \"From\" field, separated by `OR`"
+    ],
+    "tip": "**Tip:** To find a retailer's order email, look at a past order confirmation and check the \"From\" address. You can also forward individual emails manually to {email} anytime."
+  },
+  "helpText": "Having trouble?",
+  "helpLinkText": "Contact us",
+  "helpTextEnd": "and we'll help you get set up.",
+  "filter": {
+    "fromAddresses": [
+      "ship-confirm@amazon.com",
+      "auto-confirm@amazon.com",
+      "orders@target.com",
+      "help@walmart.com",
+      "orders@costco.com",
+      "BestBuyInfo@emailinfo.bestbuy.com",
+      "no_reply@email.apple.com",
+      "order-update@amazon.com",
+      "noreply@newegg.com",
+      "orders@bhphoto.com",
+      "Nike@official.nike.com",
+      "nordstrom@e.nordstrom.com",
+      "noreply@oldnavy.com",
+      "noreply@gap.com",
+      "noreply@bananarepublic.com",
+      "email@s.zappos.com",
+      "orders@macys.com",
+      "noreply@kohls.com",
+      "hello@lululemon.com",
+      "info@e.underarmour.com",
+      "noreply@adidas.com",
+      "orders@footlocker.com",
+      "noreply@jcrew.com",
+      "noreply@hm.com",
+      "noreply@zara.com",
+      "noreply@uniqlo.com",
+      "noreply@asos.com",
+      "noreply@urbanoutfitters.com",
+      "noreply@anthropologie.com",
+      "info@freepeople.com",
+      "orders@wayfair.com",
+      "noreply@westelm.com",
+      "noreply@potterybarn.com",
+      "noreply@crateandbarrel.com",
+      "noreply@cb2.com",
+      "noreply@ikea.com",
+      "noreply@homedepot.com",
+      "noreply@lowes.com",
+      "noreply@bedbathandbeyond.com",
+      "noreply@williams-sonoma.com",
+      "noreply@chewy.com",
+      "noreply@petco.com",
+      "noreply@petsmart.com",
+      "noreply@rei.com",
+      "noreply@backcountry.com",
+      "noreply@dickssportinggoods.com",
+      "noreply@sephora.com",
+      "noreply@ulta.com",
+      "noreply@bathandbodyworks.com",
+      "orders@etsy.com",
+      "noreply@ebay.com",
+      "noreply@gamestop.com",
+      "noreply@booksamillion.com"
+    ],
+    "keywords": [
+      "order confirmation",
+      "order confirmed",
+      "thanks for your order",
+      "thank you for your order",
+      "your order has been",
+      "order receipt",
+      "purchase confirmation",
+      "order number",
+      "shipping confirmation",
+      "has shipped"
+    ]
+  },
+  "published": "2026-02-19",
+  "updated": "2026-10-22T04:55:33.000Z"
+}
