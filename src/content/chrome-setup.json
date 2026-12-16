@@ -1,4 +1,7 @@
 {
+  "path": "/extensions/chrome/setup/",
+  "originalPath": "/extensions/chrome/setup/",
+  "oldPaths": [],
   "seoTitle": "Set Up Gmail Forwarding",
   "seoDescription": "Set up a Gmail filter that forwards your order confirmations to Return Window automatically, so every purchase gets tracked.",
   "backLabel": "Back to Chrome Extension",

@@ -76,6 +76,11 @@
     "spotsLeft": "{left} of {total} spots left at {price}"
   },
   "page": {
+    "path": "/pricing/",
+    "originalPath": "/pricing/",
+    "oldPaths": [],
+    "heading": "Simple, honest pricing",
+    "intro": "No hidden fees. No ads. Just straightforward pricing that scales with your shopping habits.",
     "seoTitle": "Pricing - Affordable Return Deadline Tracking",
     "seoDescription": "Simple, transparent pricing for Return Window. Free for 10 purchases, then just $1/month for founding members. No hidden fees, no ads.",
     "orPerYear": "or {total}/year (save 2 months)",

@@ -1,21 +1,14 @@
 import { type MetadataRoute } from 'next'
 
 import { settings } from '@/lib/content'
+import { routes } from '@/lib/routes'
 
 export const dynamic = 'force-static'
 
-// Add new pages here when you create them.
-const paths = [
-  '/',
-  '/pricing/',
-  '/get-started/',
-  '/extensions/chrome/',
-  '/extensions/chrome/setup/',
-  '/privacy/',
-  '/terms/',
-  '/refund/',
-]
-
+// The home page plus every page at its current address (old addresses are
+// left out, since they only send visitors on).
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({ url: new URL(path, settings.siteUrl).toString() }))
+  return ['/', ...routes.map((route) => route.path)].map((path) => ({
+    url: new URL(path, settings.siteUrl).toString(),
+  }))
 }

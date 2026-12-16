@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Container } from '@/components/Container'
 import { Logomark } from '@/components/Logo'
 import { navigation, settings } from '@/lib/content'
+import { resolveLinks } from '@/lib/routes'
 
 export function Footer() {
   return (
@@ -18,7 +19,7 @@ export function Footer() {
               </div>
             </Link>
             <nav className="mt-11 flex gap-8">
-              {navigation.footerLinks.map((link) => (
+              {resolveLinks(navigation.footerLinks).map((link) => (
                 <Link key={link.href} href={link.href} className="text-sm text-gray-700 hover:text-emerald-600">
                   {link.label}
                 </Link>
@@ -39,7 +40,7 @@ export function Footer() {
         </div>
         <div className="flex flex-col items-center border-t border-gray-200 pt-8 pb-12 md:flex-row md:justify-between md:pt-6">
           <div className="flex gap-6 text-sm text-gray-500">
-            {navigation.legalLinks.map((link) => (
+            {resolveLinks(navigation.legalLinks).map((link) => (
               <Link key={link.href} href={link.href} className="hover:text-gray-700">
                 {link.label}
               </Link>

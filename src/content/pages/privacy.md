@@ -1,4 +1,7 @@
 ---
+path: /privacy/
+original_path: /privacy/
+old_paths: []
 title: Privacy Policy
 description: "Privacy Policy for Return Window: how we collect, use, and protect your data."
 last_updated: 2026-02-07

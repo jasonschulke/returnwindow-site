@@ -1,5 +1,6 @@
 import { chromeSetup as c, settings } from '@/lib/content'
 import { inlineMarkdown } from '@/lib/markdown'
+import { routeFor } from '@/lib/routes'
 import { GmailSetup } from './GmailSetup'
 
 const md = (text: string) => inlineMarkdown(text, settings.trackEmail)
@@ -21,6 +22,7 @@ function buildContent() {
     trackEmail: settings.trackEmail,
     helpEmail: settings.helpEmail,
     dashboardUrl: settings.dashboardUrl,
+    backHref: routeFor('chromeExtension').path,
     gmail: gmailFilter(),
     step1: {
       ...c.step1,
@@ -41,6 +43,6 @@ function buildContent() {
 
 export type SetupContent = ReturnType<typeof buildContent>
 
-export default function SetupPage() {
+export function ChromeSetupView() {
   return <GmailSetup content={buildContent()} />
 }

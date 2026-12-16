@@ -2,14 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
-import { chromeExtension as content, pageMetadata, settings } from '@/lib/content'
-
-export const metadata = pageMetadata({
-  title: content.seoTitle,
-  description: content.seoDescription,
-  keywords: content.seoKeywords,
-  path: '/extensions/chrome/',
-})
+import { chromeExtension as content, settings } from '@/lib/content'
 
 // Until the Chrome Web Store address is set in the CMS (Site settings),
 // the install buttons send people to the waitlist instead of the store's
@@ -402,7 +395,7 @@ function DashboardMockup() {
   )
 }
 
-export default function ChromeExtensionPage() {
+export function ChromeExtensionView() {
   return (
     <>
       {/* Hero Section */}

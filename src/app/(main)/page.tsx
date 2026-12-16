@@ -3,7 +3,8 @@ import { Hero } from '@/components/Hero'
 import { Pricing } from '@/components/Pricing'
 import { PrimaryFeatures } from '@/components/PrimaryFeatures'
 import { SecondaryFeatures } from '@/components/SecondaryFeatures'
-import { faqs, pageMetadata, settings } from '@/lib/content'
+import { faqs, pageMetadata, pricing, settings } from '@/lib/content'
+import { resolveHref, routeFor } from '@/lib/routes'
 
 export const metadata = pageMetadata({ path: '/' })
 
@@ -46,10 +47,10 @@ export default function Home() {
           __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
         }}
       />
-      <Hero />
+      <Hero extensionHref={routeFor('chromeExtension').path} />
       <PrimaryFeatures />
       <SecondaryFeatures />
-      <Pricing />
+      <Pricing buttonLinks={pricing.plans.map((plan) => resolveHref(plan.buttonLink))} />
       <Faqs />
     </>
   )
