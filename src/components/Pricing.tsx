@@ -5,79 +5,13 @@ import clsx from 'clsx'
 
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
+import { pricing } from '@/lib/content'
 
-// Founding member spots - update this as users sign up
-const FOUNDING_SPOTS_TOTAL = 100
-const FOUNDING_SPOTS_CLAIMED = 0 // TODO: Fetch from database
+const { plans, founding } = pricing
 
-// All features that align across plans
-const allFeatures = [
-  'Email reminders before deadlines',
-  'Personal dashboard',
-  'Thousands of supported retailers',
-  'Priority support',
-  'Founding member badge',
-  'Early access to new features',
-]
-
-const plans = [
-  {
-    name: 'Free',
-    featured: false,
-    price: { monthly: '$0', annualMonthly: '$0', annualTotal: '$0' },
-    description: 'Perfect for trying out Return Window.',
-    limit: 'Track 10 purchases',
-    limitNote: 'total',
-    button: {
-      label: 'Get Started',
-      href: '/get-started',
-    },
-    includedFeatures: [
-      'Email reminders before deadlines',
-      'Personal dashboard',
-      'Thousands of supported retailers',
-    ],
-  },
-  {
-    name: 'Core',
-    featured: true,
-    price: { monthly: '$1', annualMonthly: '$0.83', annualTotal: '$10' },
-    description: 'Lock in founding member pricing forever.',
-    limit: 'Track 50 purchases',
-    limitNote: 'per month',
-    isFoundingMember: true,
-    button: {
-      label: 'Claim Your Spot',
-      href: '/get-started',
-    },
-    includedFeatures: [
-      'Email reminders before deadlines',
-      'Personal dashboard',
-      'Thousands of supported retailers',
-      'Priority support',
-      'Founding member badge',
-    ],
-  },
-  {
-    name: 'Premium',
-    featured: false,
-    price: { monthly: '$10', annualMonthly: '$8.33', annualTotal: '$100' },
-    description: 'For power shoppers and families.',
-    limit: 'Track 500 purchases',
-    limitNote: 'per month',
-    button: {
-      label: 'Start Premium',
-      href: '/get-started',
-    },
-    includedFeatures: [
-      'Email reminders before deadlines',
-      'Personal dashboard',
-      'Thousands of supported retailers',
-      'Priority support',
-      'Early access to new features',
-    ],
-  },
-]
+// Every feature any plan lists, in first-seen order, so the rows line up
+// across the plan cards.
+const allFeatures = Array.from(new Set(plans.flatMap((plan) => plan.features)))
 
 function CheckIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -130,28 +64,26 @@ export function Pricing() {
             id="pricing-title"
             className="text-3xl font-medium tracking-tight text-gray-900"
           >
-            Simple, honest pricing
+            {pricing.heading}
           </h2>
-          <p className="mt-2 text-lg text-gray-600">
-            No hidden fees. No ads. Just straightforward pricing that scales
-            with your shopping habits.
-          </p>
+          <p className="mt-2 text-lg text-gray-600">{pricing.intro}</p>
         </div>
 
         {/* Founding Member Banner */}
-        <div className="mx-auto mt-8 max-w-xl">
-          <div className="rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 p-4 text-center text-white shadow-lg">
-            <p className="text-sm font-medium uppercase tracking-wide opacity-90">
-              Founding Member Pricing
-            </p>
-            <p className="mt-1 text-2xl font-bold">
-              {FOUNDING_SPOTS_TOTAL - FOUNDING_SPOTS_CLAIMED} of {FOUNDING_SPOTS_TOTAL} spots left at $1/month
-            </p>
-            <p className="mt-1 text-sm opacity-90">
-              Lock in this price forever. Price increases after 100 members.
-            </p>
+        {founding.show && (
+          <div className="mx-auto mt-8 max-w-xl">
+            <div className="rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 p-4 text-center text-white shadow-lg">
+              <p className="text-sm font-medium tracking-wide uppercase opacity-90">
+                {founding.label}
+              </p>
+              <p className="mt-1 text-2xl font-bold">
+                {founding.spotsTotal - founding.spotsClaimed} of{' '}
+                {founding.spotsTotal} spots left at {founding.price}
+              </p>
+              <p className="mt-1 text-sm opacity-90">{founding.note}</p>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Monthly/Annual Toggle */}
         <div className="mt-10 flex justify-center">
@@ -159,6 +91,7 @@ export function Pricing() {
             <button
               type="button"
               onClick={() => setAnnual(false)}
+              aria-pressed={!annual}
               className={clsx(
                 'relative rounded-full px-4 py-2 text-sm font-semibold transition-colors focus:outline-none',
                 !annual
@@ -171,6 +104,7 @@ export function Pricing() {
             <button
               type="button"
               onClick={() => setAnnual(true)}
+              aria-pressed={annual}
               className={clsx(
                 'relative flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus:outline-none',
                 annual
@@ -180,7 +114,7 @@ export function Pricing() {
             >
               Annual
               <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">
-                Save 17%
+                {pricing.annualSavingsLabel}
               </span>
             </button>
           </div>
@@ -210,16 +144,16 @@ export function Pricing() {
               {/* Price */}
               <div className="mt-5">
                 <p className="flex items-baseline text-4xl font-bold tracking-tight text-gray-900">
-                  {annual ? plan.price.annualMonthly : plan.price.monthly}
-                  {(annual ? plan.price.annualMonthly : plan.price.monthly) !== '$0' && (
+                  {annual ? plan.annualMonthly : plan.monthly}
+                  {(annual ? plan.annualMonthly : plan.monthly) !== '$0' && (
                     <span className="ml-1 text-sm font-normal text-gray-500">
                       /month
                     </span>
                   )}
                 </p>
                 <p className="mt-1 h-5 text-sm text-gray-500">
-                  {annual && plan.price.annualTotal !== '$0'
-                    ? `billed annually at ${plan.price.annualTotal}`
+                  {annual && plan.annualTotal !== '$0'
+                    ? `billed annually at ${plan.annualTotal}`
                     : '\u00A0'}
                 </p>
               </div>
@@ -242,13 +176,13 @@ export function Pricing() {
               {/* Features - aligned across all cards */}
               <ul role="list" className="mt-6 flex-1 space-y-4 text-sm">
                 {allFeatures.map((feature) => {
-                  const isIncluded = plan.includedFeatures.includes(feature)
+                  const isIncluded = plan.features.includes(feature)
                   return (
                     <li
                       key={feature}
                       className={clsx(
                         'flex items-center gap-3',
-                        isIncluded ? 'text-gray-600' : 'text-gray-400'
+                        isIncluded ? 'text-gray-600' : 'text-gray-500'
                       )}
                     >
                       {isIncluded ? (
@@ -256,18 +190,23 @@ export function Pricing() {
                       ) : (
                         <XIcon className="h-5 w-5 flex-none text-gray-300" />
                       )}
-                      <span>{feature}</span>
+                      <span>
+                        {isIncluded ? null : (
+                          <span className="sr-only">Not included: </span>
+                        )}
+                        {feature}
+                      </span>
                     </li>
                   )
                 })}
               </ul>
 
               <Button
-                href={plan.button.href}
+                href={plan.buttonLink}
                 color="emerald"
                 className="mt-6"
               >
-                {plan.button.label}
+                {plan.buttonLabel}
               </Button>
             </section>
           ))}

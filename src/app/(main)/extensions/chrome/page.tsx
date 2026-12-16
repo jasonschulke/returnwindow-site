@@ -1,10 +1,10 @@
-import { type Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Container } from '@/components/Container'
 import { Button } from '@/components/Button'
+import { pageMetadata, settings } from '@/lib/content'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Chrome Extension - Track Returns From Your Browser',
   description:
     'Install the Return Window Chrome extension to track purchase return deadlines without leaving your browser. One-click tracking from Gmail and order confirmation pages.',
@@ -15,13 +15,17 @@ export const metadata: Metadata = {
     'track returns chrome',
     'return window browser extension',
   ],
-  openGraph: {
-    title: 'Return Window Chrome Extension',
-    description:
-      'Track purchase return deadlines without leaving your browser. One-click tracking from Gmail and order pages.',
-    url: 'https://returnwindow.app/extensions/chrome',
-  },
-}
+  path: '/extensions/chrome/',
+})
+
+// Until the Chrome Web Store address is set in the CMS (Site settings),
+// the install buttons send people to the waitlist instead of the store's
+// home page.
+const storeUrl = settings.chromeStoreUrl.trim()
+const installLink = storeUrl
+  ? { href: storeUrl, target: '_blank', rel: 'noopener noreferrer' }
+  : { href: '/#waitlist' }
+const isLive = Boolean(storeUrl)
 
 const steps = [
   {
@@ -473,13 +477,12 @@ export default function ChromeExtensionPage() {
             </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Button
-                href="https://chrome.google.com/webstore"
-                target="_blank"
+                {...installLink}
                 color="emerald"
                 className="w-full sm:w-auto"
               >
                 <ChromeIcon className="mr-2 h-5 w-5" />
-                Add to Chrome — It&apos;s Free
+                {isLive ? 'Add to Chrome, it\u2019s free' : 'Coming soon: join the waitlist'}
               </Button>
               <Link
                 href="/#features"
@@ -825,12 +828,11 @@ export default function ChromeExtensionPage() {
 
           <div className="mt-12 text-center">
             <Button
-              href="https://chrome.google.com/webstore"
-              target="_blank"
+              {...installLink}
               color="emerald"
             >
               <ChromeIcon className="mr-2 h-5 w-5" />
-              Install Now
+              {isLive ? 'Install now' : 'Join the waitlist'}
             </Button>
           </div>
         </Container>
@@ -861,7 +863,7 @@ export default function ChromeExtensionPage() {
             <p className="text-gray-600">
               Have another question?{' '}
               <a
-                href="mailto:help@returnwindow.app"
+                href={`mailto:${settings.helpEmail}`}
                 className="font-medium text-emerald-600 hover:text-emerald-500"
               >
                 Email us
@@ -883,12 +885,11 @@ export default function ChromeExtensionPage() {
             </p>
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Button
-                href="https://chrome.google.com/webstore"
-                target="_blank"
+                {...installLink}
                 color="white"
               >
                 <ChromeIcon className="mr-2 h-5 w-5" />
-                Add to Chrome
+                {isLive ? 'Add to Chrome' : 'Join the waitlist'}
               </Button>
               <Link
                 href="/"

@@ -1,0 +1,70 @@
+{
+  "heading": "Simple, honest pricing",
+  "intro": "No hidden fees. No ads. Just straightforward pricing that scales with your shopping habits.",
+  "founding": {
+    "show": true,
+    "label": "Founding Member Pricing",
+    "spotsTotal": 100,
+    "spotsClaimed": 0,
+    "price": "$1/month",
+    "note": "Lock in this price forever. Price increases after 100 members."
+  },
+  "annualSavingsLabel": "Save 17%",
+  "plans": [
+    {
+      "name": "Free",
+      "featured": false,
+      "description": "Perfect for trying out Return Window.",
+      "monthly": "$0",
+      "annualMonthly": "$0",
+      "annualTotal": "$0",
+      "limit": "Track 10 purchases",
+      "limitNote": "total",
+      "buttonLabel": "Get Started",
+      "buttonLink": "/get-started",
+      "features": [
+        "Email reminders before deadlines",
+        "Personal dashboard",
+        "Thousands of supported retailers"
+      ]
+    },
+    {
+      "name": "Core",
+      "featured": true,
+      "description": "Lock in founding member pricing forever.",
+      "monthly": "$1",
+      "annualMonthly": "$0.83",
+      "annualTotal": "$10",
+      "limit": "Track 50 purchases",
+      "limitNote": "per month",
+      "buttonLabel": "Claim Your Spot",
+      "buttonLink": "/get-started",
+      "features": [
+        "Email reminders before deadlines",
+        "Personal dashboard",
+        "Thousands of supported retailers",
+        "Priority support",
+        "Founding member badge"
+      ]
+    },
+    {
+      "name": "Premium",
+      "featured": false,
+      "description": "For power shoppers and families.",
+      "monthly": "$10",
+      "annualMonthly": "$8.33",
+      "annualTotal": "$100",
+      "limit": "Track 500 purchases",
+      "limitNote": "per month",
+      "buttonLabel": "Start Premium",
+      "buttonLink": "/get-started",
+      "features": [
+        "Email reminders before deadlines",
+        "Personal dashboard",
+        "Thousands of supported retailers",
+        "Priority support",
+        "Early access to new features"
+      ]
+    }
+  ]
+}

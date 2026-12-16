@@ -191,6 +191,8 @@ export default function GmailSetup() {
               <button
                 key={step}
                 onClick={() => setCurrentStep(step)}
+                aria-label={`Go to step ${step}`}
+                aria-current={step === currentStep ? "step" : undefined}
                 className={`h-2 w-8 rounded-full transition-colors ${
                   step === currentStep
                     ? 'bg-emerald-500'

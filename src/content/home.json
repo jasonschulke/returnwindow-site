@@ -1,0 +1,170 @@
+{
+  "hero": {
+    "headline": "Never miss a return deadline again.",
+    "intro": "Forward your order confirmations. We'll track every purchase and remind you before return windows close. Stop losing money on items you meant to return.",
+    "emailPlaceholder": "Enter your email",
+    "buttonLabel": "Join Waitlist",
+    "successTitle": "You're on the list!",
+    "successText": "We'll notify you when Return Window is ready for you.",
+    "note": "No ads, ever. Your data stays private.",
+    "extensionLabel": "Chrome Extension",
+    "extensionBadge": "Coming Soon"
+  },
+  "retailers": {
+    "heading": "Works with thousands of retailers",
+    "list": [
+      {
+        "name": "Amazon",
+        "domain": "amazon.com"
+      },
+      {
+        "name": "Walmart",
+        "domain": "walmart.com"
+      },
+      {
+        "name": "Apple",
+        "domain": "apple.com"
+      },
+      {
+        "name": "Target",
+        "domain": "target.com"
+      },
+      {
+        "name": "Best Buy",
+        "domain": "bestbuy.com"
+      },
+      {
+        "name": "Costco",
+        "domain": "costco.com"
+      },
+      {
+        "name": "Nordstrom",
+        "domain": "nordstrom.com"
+      },
+      {
+        "name": "Nike",
+        "domain": "nike.com"
+      },
+      {
+        "name": "Wayfair",
+        "domain": "wayfair.com"
+      },
+      {
+        "name": "Sephora",
+        "domain": "sephora.com"
+      },
+      {
+        "name": "IKEA",
+        "domain": "ikea.com"
+      },
+      {
+        "name": "REI",
+        "domain": "rei.com"
+      },
+      {
+        "name": "H&M",
+        "domain": "hm.com"
+      },
+      {
+        "name": "Zara",
+        "domain": "zara.com"
+      },
+      {
+        "name": "Lululemon",
+        "domain": "lululemon.com"
+      },
+      {
+        "name": "Patagonia",
+        "domain": "patagonia.com"
+      },
+      {
+        "name": "Home Depot",
+        "domain": "homedepot.com"
+      },
+      {
+        "name": "Chewy",
+        "domain": "chewy.com"
+      }
+    ]
+  },
+  "howItWorks": {
+    "heading": "How it works",
+    "intro": "Return Window is an email-based service. No app to download, no password to remember. Just forward your receipts and we handle the rest.",
+    "features": [
+      {
+        "name": "Automatic Tracking",
+        "description": "Just forward your order confirmation emails. We automatically detect the merchant, extract order details, and calculate your return deadline.",
+        "icon": "EmailIcon"
+      },
+      {
+        "name": "Dashboard & Timeline",
+        "description": "See all your purchases in one place with a visual timeline. Track deadlines, filter by status, and never lose sight of what needs attention.",
+        "icon": "DashboardIcon"
+      },
+      {
+        "name": "Timely Reminders",
+        "description": "Get email reminders before your return window closes. Never miss a deadline because you forgot or got busy with life.",
+        "icon": "BellIcon"
+      },
+      {
+        "name": "Thousands of Retailers",
+        "description": "Works with Amazon, Target, Walmart, Best Buy, Wayfair, Costco, and thousands more. We know each store's return policy.",
+        "icon": "StoreIcon"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Make a purchase",
+        "description": "Shop at any of the thousands of supported retailers. You'll receive an order confirmation email as usual."
+      },
+      {
+        "title": "Forward the email",
+        "description": "Forward your order confirmation to track@returnwindow.app. That's it!"
+      },
+      {
+        "title": "Track in your dashboard",
+        "description": "See all your purchases with a deadline timeline. Filter by status, check which items need attention soon."
+      },
+      {
+        "title": "Get reminded & decide",
+        "description": "We'll email you before your return window closes. Keep items you love, return the rest stress-free."
+      }
+    ]
+  },
+  "features": {
+    "heading": "Built for simplicity",
+    "intro": "We designed Return Window to be as frictionless as possible. No apps to install, no passwords to remember, no learning curve.",
+    "items": [
+      {
+        "name": "No password needed",
+        "description": "Your email address is your identity. No password to remember, no app to download. Just forward and go.",
+        "icon": "NoAccountIcon"
+      },
+      {
+        "name": "Privacy first",
+        "description": "We only read your order confirmation emails, nothing else. No access to your inbox, no tracking.",
+        "icon": "PrivacyIcon"
+      },
+      {
+        "name": "Works on any device",
+        "description": "Email works everywhere. Forward from your phone, tablet, or computer. Reminders arrive in your inbox.",
+        "icon": "DevicesIcon"
+      },
+      {
+        "name": "Smart deadline detection",
+        "description": "We know return policies for 100+ retailers. Amazon is 30 days, Target is 90, Costco is 90. We track them all.",
+        "icon": "CalendarIcon"
+      },
+      {
+        "name": "One dashboard",
+        "description": "See all your pending returns in one place. Filter by store, deadline, or status.",
+        "icon": "DashboardIcon"
+      },
+      {
+        "name": "No ads, ever",
+        "description": "We will never show you ads or sell your data. Simple, honest pricing with no hidden fees.",
+        "icon": "FreeIcon"
+      }
+    ]
+  }
+}

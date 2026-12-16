@@ -1,33 +1,7 @@
 'use client'
 
 import { Container } from '@/components/Container'
-
-const features = [
-  {
-    name: 'Automatic Tracking',
-    description:
-      'Just forward your order confirmation emails. We automatically detect the merchant, extract order details, and calculate your return deadline.',
-    icon: EmailIcon,
-  },
-  {
-    name: 'Dashboard & Timeline',
-    description:
-      'See all your purchases in one place with a visual timeline. Track deadlines, filter by status, and never lose sight of what needs attention.',
-    icon: DashboardIcon,
-  },
-  {
-    name: 'Timely Reminders',
-    description:
-      'Get email reminders before your return window closes. Never miss a deadline because you forgot or got busy with life.',
-    icon: BellIcon,
-  },
-  {
-    name: 'Thousands of Retailers',
-    description:
-      'Works with Amazon, Target, Walmart, Best Buy, Wayfair, Costco, and thousands more. We know each store\'s return policy.',
-    icon: StoreIcon,
-  },
-]
+import { home, settings } from '@/lib/content'
 
 function DashboardIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -72,44 +46,75 @@ function StoreIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   )
 }
 
+const icons = {
+  EmailIcon,
+  DashboardIcon,
+  BellIcon,
+  StoreIcon,
+} as const
+
+const { howItWorks } = home
+
+/** Highlight the tracking address wherever it appears in a step. */
+function withTrackEmail(text: string) {
+  const parts = text.split(settings.trackEmail)
+  return parts.flatMap((part, i) =>
+    i === 0
+      ? [part]
+      : [
+          <span key={i} className="text-emerald-400">
+            {settings.trackEmail}
+          </span>,
+          part,
+        ],
+  )
+}
+
 export function PrimaryFeatures() {
   return (
     <section
-      id="features"
-      aria-label="Features for tracking return deadlines"
-      className="bg-gray-900 py-20 sm:py-32"
+      id="how-it-works"
+      aria-labelledby="how-it-works-title"
+      className="scroll-mt-8 bg-gray-900 py-20 sm:py-32"
     >
       <Container>
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-medium tracking-tight text-white sm:text-4xl">
-            How it works
+          <h2
+            id="how-it-works-title"
+            className="text-3xl font-medium tracking-tight text-white sm:text-4xl"
+          >
+            {howItWorks.heading}
           </h2>
-          <p className="mt-4 text-lg text-gray-400">
-            Return Window is an email-based service. No app to download, no password to remember.
-            Just forward your receipts and we handle the rest.
-          </p>
+          <p className="mt-4 text-lg text-gray-400">{howItWorks.intro}</p>
         </div>
 
         <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature, index) => (
-            <div
-              key={feature.name}
-              className="relative rounded-2xl bg-gray-800 p-8"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
-                <feature.icon className="h-6 w-6" />
+          {howItWorks.features.map((feature, index) => {
+            const Icon =
+              icons[feature.icon as keyof typeof icons] ?? icons.EmailIcon
+            return (
+              <div
+                key={feature.name}
+                className="relative rounded-2xl bg-gray-800 p-8"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400">
+                  <Icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-6 text-lg font-semibold text-white">
+                  {feature.name}
+                </h3>
+                <p className="mt-2 text-sm text-gray-400">
+                  {feature.description}
+                </p>
+                <div
+                  aria-hidden="true"
+                  className="absolute -top-3 -left-3 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white"
+                >
+                  {index + 1}
+                </div>
               </div>
-              <h3 className="mt-6 text-lg font-semibold text-white">
-                {feature.name}
-              </h3>
-              <p className="mt-2 text-sm text-gray-400">
-                {feature.description}
-              </p>
-              <div className="absolute -top-3 -left-3 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white">
-                {index + 1}
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
 
         {/* How it works step-by-step */}
@@ -117,68 +122,46 @@ export function PrimaryFeatures() {
           <div className="mx-auto max-w-2xl">
             <div className="relative">
               {/* Connecting line - centered on 64px circles (center at 32px = left-8) */}
-              <div className="absolute left-8 top-8 bottom-8 w-0.5 -translate-x-1/2 bg-gray-700" />
+              <div className="absolute top-8 bottom-8 left-8 w-0.5 -translate-x-1/2 bg-gray-700" />
 
-              {/* Steps */}
-              <div className="space-y-12">
-                <div className="relative flex items-start gap-6">
-                  <div className="relative z-10 flex h-16 w-16 flex-none items-center justify-center rounded-full bg-emerald-500 text-2xl font-bold text-white">
-                    1
-                  </div>
-                  <div className="pt-3">
-                    <h4 className="text-lg font-semibold text-white">Make a purchase</h4>
-                    <p className="mt-2 text-gray-400">
-                      Shop at any of the thousands of supported retailers. You'll receive an order confirmation email as usual.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="relative flex items-start gap-6">
-                  <div className="relative z-10 flex h-16 w-16 flex-none items-center justify-center rounded-full bg-emerald-500 text-2xl font-bold text-white">
-                    2
-                  </div>
-                  <div className="pt-3">
-                    <h4 className="text-lg font-semibold text-white">Forward the email</h4>
-                    <p className="mt-2 text-gray-400">
-                      Forward your order confirmation to <span className="text-emerald-400">track@returnwindow.app</span>. That's it!
-                    </p>
-                  </div>
-                </div>
-
-                <div className="relative flex items-start gap-6">
-                  <div className="relative z-10 flex h-16 w-16 flex-none items-center justify-center rounded-full bg-emerald-500 text-2xl font-bold text-white">
-                    3
-                  </div>
-                  <div className="pt-3">
-                    <h4 className="text-lg font-semibold text-white">Track in your dashboard</h4>
-                    <p className="mt-2 text-gray-400">
-                      See all your purchases with a deadline timeline. Filter by status, check which items need attention soon.
-                    </p>
-                    {/* Mini purchase card preview */}
-                    <div className="mt-4 max-w-xs">
-                      <div className="rounded-lg border-l-4 border-amber-500 bg-gray-800/50 p-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm font-medium text-white">Amazon</span>
-                          <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-medium text-amber-400">5 days left</span>
-                        </div>
-                        <div className="mt-1 text-xs text-gray-500">2 items · $89.99</div>
-                      </div>
+              <ol className="space-y-12">
+                {howItWorks.steps.map((step, index) => (
+                  <li key={step.title} className="relative flex items-start gap-6">
+                    <div
+                      aria-hidden="true"
+                      className="relative z-10 flex h-16 w-16 flex-none items-center justify-center rounded-full bg-emerald-500 text-2xl font-bold text-white"
+                    >
+                      {index + 1}
                     </div>
-                  </div>
-                </div>
-
-                <div className="relative flex items-start gap-6">
-                  <div className="relative z-10 flex h-16 w-16 flex-none items-center justify-center rounded-full bg-emerald-500 text-2xl font-bold text-white">
-                    4
-                  </div>
-                  <div className="pt-3">
-                    <h4 className="text-lg font-semibold text-white">Get reminded & decide</h4>
-                    <p className="mt-2 text-gray-400">
-                      We'll email you before your return window closes. Keep items you love, return the rest stress-free.
-                    </p>
-                  </div>
-                </div>
-              </div>
+                    <div className="pt-3">
+                      <h3 className="text-lg font-semibold text-white">
+                        {step.title}
+                      </h3>
+                      <p className="mt-2 text-gray-400">
+                        {withTrackEmail(step.description)}
+                      </p>
+                      {index === 2 && (
+                        /* Mini purchase card preview */
+                        <div className="mt-4 max-w-xs" aria-hidden="true">
+                          <div className="rounded-lg border-l-4 border-amber-500 bg-gray-800/50 p-3">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm font-medium text-white">
+                                Amazon
+                              </span>
+                              <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-xs font-medium text-amber-400">
+                                5 days left
+                              </span>
+                            </div>
+                            <div className="mt-1 text-xs text-gray-400">
+                              2 items · $89.99
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
