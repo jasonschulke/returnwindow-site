@@ -5,9 +5,9 @@ import clsx from 'clsx'
 
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
-import { pricing } from '@/lib/content'
+import { fill, pricing } from '@/lib/content'
 
-const { plans, founding } = pricing
+const { plans, founding, labels } = pricing
 
 // Every feature any plan lists, in first-seen order, so the rows line up
 // across the plan cards.
@@ -77,8 +77,11 @@ export function Pricing() {
                 {founding.label}
               </p>
               <p className="mt-1 text-2xl font-bold">
-                {founding.spotsTotal - founding.spotsClaimed} of{' '}
-                {founding.spotsTotal} spots left at {founding.price}
+                {fill(labels.spotsLeft, {
+                  left: founding.spotsTotal - founding.spotsClaimed,
+                  total: founding.spotsTotal,
+                  price: founding.price,
+                })}
               </p>
               <p className="mt-1 text-sm opacity-90">{founding.note}</p>
             </div>
@@ -99,7 +102,7 @@ export function Pricing() {
                   : 'text-gray-500 hover:text-gray-900'
               )}
             >
-              Monthly
+              {labels.monthly}
             </button>
             <button
               type="button"
@@ -112,7 +115,7 @@ export function Pricing() {
                   : 'text-gray-500 hover:text-gray-900'
               )}
             >
-              Annual
+              {labels.annual}
               <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-medium text-emerald-700">
                 {pricing.annualSavingsLabel}
               </span>
@@ -136,7 +139,7 @@ export function Pricing() {
                 </h3>
                 {plan.featured && (
                   <span className="rounded-full bg-emerald-500 px-3 py-1 text-xs font-semibold text-white">
-                    Popular
+                    {labels.popular}
                   </span>
                 )}
               </div>
@@ -147,13 +150,13 @@ export function Pricing() {
                   {annual ? plan.annualMonthly : plan.monthly}
                   {(annual ? plan.annualMonthly : plan.monthly) !== '$0' && (
                     <span className="ml-1 text-sm font-normal text-gray-500">
-                      /month
+                      {labels.perMonth}
                     </span>
                   )}
                 </p>
                 <p className="mt-1 h-5 text-sm text-gray-500">
                   {annual && plan.annualTotal !== '$0'
-                    ? `billed annually at ${plan.annualTotal}`
+                    ? fill(labels.billedAnnually, { total: plan.annualTotal })
                     : '\u00A0'}
                 </p>
               </div>

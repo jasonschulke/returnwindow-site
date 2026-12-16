@@ -12,7 +12,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import { Logo } from '@/components/Logo'
-import { settings } from '@/lib/content'
+import { navigation, settings } from '@/lib/content'
 
 function MenuIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -82,11 +82,11 @@ export function Header() {
               <Logo className="h-10 w-auto" />
             </Link>
             <div className="hidden lg:flex lg:gap-10">
-              <NavLink href="/#features">Features</NavLink>
-              <NavLink href="/#how-it-works">How it Works</NavLink>
-              <NavLink href="/#pricing">Pricing</NavLink>
-              <NavLink href="/#faqs">FAQs</NavLink>
-              <NavLink href="/extensions/chrome/">Extensions</NavLink>
+              {navigation.headerLinks.map((link) => (
+                <NavLink key={link.href} href={link.href}>
+                  {link.label}
+                </NavLink>
+              ))}
             </div>
           </div>
           <div className="flex items-center gap-6">
@@ -129,26 +129,18 @@ export function Header() {
                           className="absolute inset-x-0 top-0 z-0 origin-top rounded-b-2xl bg-gray-50 px-6 pt-32 pb-6 shadow-2xl shadow-gray-900/20"
                         >
                           <div className="space-y-4">
-                            <MobileNavLink href="/#features">
-                              Features
-                            </MobileNavLink>
-                            <MobileNavLink href="/#how-it-works">
-                              How it Works
-                            </MobileNavLink>
-                            <MobileNavLink href="/#pricing">
-                              Pricing
-                            </MobileNavLink>
-                            <MobileNavLink href="/#faqs">FAQs</MobileNavLink>
-                            <MobileNavLink href="/extensions/chrome/">
-                              Extensions
-                            </MobileNavLink>
+                            {navigation.headerLinks.map((link) => (
+                              <MobileNavLink key={link.href} href={link.href}>
+                                {link.label}
+                              </MobileNavLink>
+                            ))}
                           </div>
                           <div className="mt-8 flex flex-col gap-3">
                             <Button href={settings.dashboardUrl} variant="outline" color="gray" className="w-full justify-center">
-                              Dashboard
+                              {navigation.dashboardLabel}
                             </Button>
-                            <Button href="/#waitlist" color="emerald" className="w-full justify-center">
-                              Join Waitlist
+                            <Button href={navigation.waitlistLink} color="emerald" className="w-full justify-center">
+                              {navigation.waitlistLabel}
                             </Button>
                           </div>
                         </PopoverPanel>
@@ -160,10 +152,10 @@ export function Header() {
             </Popover>
             <div className="hidden lg:flex lg:items-center lg:gap-3">
               <Button href={settings.dashboardUrl} variant="outline" color="gray">
-                Dashboard
+                {navigation.dashboardLabel}
               </Button>
-              <Button href="/#waitlist" color="emerald">
-                Join Waitlist
+              <Button href={navigation.waitlistLink} color="emerald">
+                {navigation.waitlistLabel}
               </Button>
             </div>
           </div>

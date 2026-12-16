@@ -6,6 +6,18 @@ export { settings }
 export { default as home } from '@/content/home.json'
 export { default as pricing } from '@/content/pricing.json'
 export { default as faqs } from '@/content/faqs.json'
+export { default as navigation } from '@/content/navigation.json'
+export { default as getStarted } from '@/content/get-started.json'
+export { default as chromeExtension } from '@/content/chrome-extension.json'
+export { default as chromeSetup } from '@/content/chrome-setup.json'
+export { default as notFound } from '@/content/not-found.json'
+
+/** Replace {name} placeholders in a CMS text with values. */
+export function fill(text: string, values: Record<string, string | number>) {
+  return text.replace(/\{(\w+)\}/g, (match, key) =>
+    key in values ? String(values[key]) : match,
+  )
+}
 
 export type Plan = {
   name: string

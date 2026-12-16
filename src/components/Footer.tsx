@@ -2,7 +2,7 @@ import Link from 'next/link'
 
 import { Container } from '@/components/Container'
 import { Logomark } from '@/components/Logo'
-import { settings } from '@/lib/content'
+import { navigation, settings } from '@/lib/content'
 
 export function Footer() {
   return (
@@ -18,26 +18,19 @@ export function Footer() {
               </div>
             </Link>
             <nav className="mt-11 flex gap-8">
-              <Link href="/#features" className="text-sm text-gray-700 hover:text-emerald-600">
-                Features
-              </Link>
-              <Link href="/#how-it-works" className="text-sm text-gray-700 hover:text-emerald-600">
-                How it Works
-              </Link>
-              <Link href="/#pricing" className="text-sm text-gray-700 hover:text-emerald-600">
-                Pricing
-              </Link>
-              <Link href="/#faqs" className="text-sm text-gray-700 hover:text-emerald-600">
-                FAQs
-              </Link>
+              {navigation.footerLinks.map((link) => (
+                <Link key={link.href} href={link.href} className="text-sm text-gray-700 hover:text-emerald-600">
+                  {link.label}
+                </Link>
+              ))}
             </nav>
           </div>
           <div className="lg:w-80">
             <p className="text-sm font-semibold text-gray-900">
-              Start tracking your returns
+              {navigation.footerHeading}
             </p>
             <p className="mt-2 text-sm text-gray-600">
-              Forward your order confirmations to{' '}
+              {navigation.footerText}{' '}
               <a href={`mailto:${settings.trackEmail}`} className="text-emerald-700 hover:text-emerald-600">
                 {settings.trackEmail}
               </a>
@@ -46,13 +39,15 @@ export function Footer() {
         </div>
         <div className="flex flex-col items-center border-t border-gray-200 pt-8 pb-12 md:flex-row md:justify-between md:pt-6">
           <div className="flex gap-6 text-sm text-gray-500">
-            <Link href="/privacy/" className="hover:text-gray-700">Privacy</Link>
-            <Link href="/terms/" className="hover:text-gray-700">Terms</Link>
-            <Link href="/refund/" className="hover:text-gray-700">Refunds</Link>
-            <a href={`mailto:${settings.helpEmail}`} className="hover:text-gray-700">Contact</a>
+            {navigation.legalLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="hover:text-gray-700">
+                {link.label}
+              </Link>
+            ))}
+            <a href={`mailto:${settings.helpEmail}`} className="hover:text-gray-700">{navigation.contactLabel}</a>
           </div>
           <p className="mt-6 text-sm text-gray-500 md:mt-0">
-            &copy; {new Date().getFullYear()} {settings.siteName}. All rights reserved.
+            &copy; {new Date().getFullYear()} {settings.siteName}. {navigation.copyrightText}
           </p>
         </div>
         <div className="border-t border-gray-200 py-4">
